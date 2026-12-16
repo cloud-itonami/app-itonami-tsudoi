@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,79 +34,142 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tsudoi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objTsudoiIdentity = defineObject({
+  apiName: "TsudoiIdentity",
+  displayName: "Forum Identity",
+  pluralDisplayName: "Forum Identitys",
+  description: "A browser-generated or imported Nostr key pair representing a unique participant on the tsudoi forum.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    publicKey: str(),
+    displayName: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objTsudoiPost = defineObject({
   apiName: "TsudoiPost",
   displayName: "Forum Post",
   pluralDisplayName: "Forum Posts",
-  description: "A signed Nostr event representing a top-level post in the tsudoi forum.",
-  primaryKeyPropertyApiName: "postId",
-  titlePropertyApiName: "postId",
+  description: "A signed Nostr event representing a top-level discussion thread on the tsudoi forum.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    postId: str(),
-    authorPubkey: str(),
+    entityId: str(),
     title: str(),
     body: str(),
-    subName: str(),
-    ipfsCid: str(),
-    isDeleted: bool(),
-    commentId: str(),
-    voteId: str(),
-    identityId: str(),
-    relayId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    voteScore: int(),
+    isLocked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -111,22 +177,24 @@ export const objTsudoiPost = defineObject({
 
 export const objTsudoiComment = defineObject({
   apiName: "TsudoiComment",
-  displayName: "Threaded Comment",
-  pluralDisplayName: "Threaded Comments",
-  description: "A signed Nostr event representing a reply or comment on a post or another comment.",
-  primaryKeyPropertyApiName: "commentId",
-  titlePropertyApiName: "commentId",
+  displayName: "Thread Comment",
+  pluralDisplayName: "Thread Comments",
+  description: "A signed Nostr event representing a reply within a threaded discussion on the forum.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    commentId: str(),
-    authorPubkey: str(),
-    parentEventId: str(),
+    entityId: str(),
     body: str(),
+    voteScore: int(),
     depth: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,21 +202,24 @@ export const objTsudoiComment = defineObject({
 
 export const objTsudoiVote = defineObject({
   apiName: "TsudoiVote",
-  displayName: "Up/Down Vote",
-  pluralDisplayName: "Up/Down Votes",
-  description: "A signed Nostr event representing a single upvote or downvote on a post or comment.",
-  primaryKeyPropertyApiName: "voteId",
-  titlePropertyApiName: "voteId",
+  displayName: "Forum Vote",
+  pluralDisplayName: "Forum Votes",
+  description: "A signed Nostr event recording a single up or down vote by an identity on a post or comment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    voteId: str(),
-    voterPubkey: str(),
-    targetEventId: str(),
+    entityId: str(),
     direction: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isWithdrawn: bool(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,20 +229,22 @@ export const objTsudoiSub = defineObject({
   apiName: "TsudoiSub",
   displayName: "Sub-Forum",
   pluralDisplayName: "Sub-Forums",
-  description: "A named community channel within the tsudoi forum, analogous to a Reddit subreddit.",
-  primaryKeyPropertyApiName: "subId",
-  titlePropertyApiName: "subId",
+  description: "A named sub-forum (sub) that groups related discussion threads under a common topic.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    subId: str(),
-    subName: str(),
+    entityId: str(),
+    name: str(),
     description: str(),
     isActive: bool(),
-    postId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,74 +254,32 @@ export const objTsudoiRelay = defineObject({
   apiName: "TsudoiRelay",
   displayName: "Nostr Relay",
   pluralDisplayName: "Nostr Relays",
-  description: "An independent Nostr relay node that receives and broadcasts tsudoi events.",
-  primaryKeyPropertyApiName: "relayId",
-  titlePropertyApiName: "relayId",
+  description: "An independent Nostr relay node that receives and broadcasts tsudoi forum events.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    relayId: str(),
+    entityId: str(),
     relayUrl: str(),
-    relayName: str(),
-    isOnline: bool(),
     lastSeenAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isOnline: bool(),
+    eventCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objTsudoiIdentity = defineObject({
-  apiName: "TsudoiIdentity",
-  displayName: "Browser Identity",
-  pluralDisplayName: "Browser Identitys",
-  description: "A key pair generated in the browser (or via NIP-07 extension) that identifies a tsudoi user without ever leaving the actor.",
-  primaryKeyPropertyApiName: "identityId",
-  titlePropertyApiName: "identityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    identityId: str(),
-    pubkey: str(),
-    displayName: str(),
-    hasNip07: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkPostBelongsToSub = defineLink({
-  apiName: "postBelongsToSub",
+export const linkPostHasComment = defineLink({
+  apiName: "postHasComment",
   one: {
     object: objTsudoiPost,
-    metadata: {
-      apiName: "posts",
-      displayName: "posts",
-      pluralDisplayName: "posts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTsudoiSub,
-    metadata: {
-      apiName: "subForums",
-      displayName: "subForums",
-      pluralDisplayName: "subForums",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "postId",
-});
-
-export const linkCommentRepliesToPost = defineLink({
-  apiName: "commentRepliesToPost",
-  one: {
-    object: objTsudoiComment,
     metadata: {
       apiName: "comments",
       displayName: "comments",
@@ -257,7 +288,7 @@ export const linkCommentRepliesToPost = defineLink({
     },
   },
   toMany: {
-    object: objTsudoiPost,
+    object: objTsudoiComment,
     metadata: {
       apiName: "parentPost",
       displayName: "parentPost",
@@ -265,30 +296,7 @@ export const linkCommentRepliesToPost = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "commentId",
-});
-
-export const linkVoteOnEvent = defineLink({
-  apiName: "voteOnEvent",
-  one: {
-    object: objTsudoiVote,
-    metadata: {
-      apiName: "votes",
-      displayName: "votes",
-      pluralDisplayName: "votes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTsudoiPost,
-    metadata: {
-      apiName: "votedPost",
-      displayName: "votedPost",
-      pluralDisplayName: "votedPost",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "voteId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkIdentityAuthoredPost = defineLink({
@@ -311,7 +319,53 @@ export const linkIdentityAuthoredPost = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "identityId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkIdentityCastVote = defineLink({
+  apiName: "identityCastVote",
+  one: {
+    object: objTsudoiIdentity,
+    metadata: {
+      apiName: "castVotes",
+      displayName: "castVotes",
+      pluralDisplayName: "castVotes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTsudoiVote,
+    metadata: {
+      apiName: "votingIdentity",
+      displayName: "votingIdentity",
+      pluralDisplayName: "votingIdentity",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSubContainsPost = defineLink({
+  apiName: "subContainsPost",
+  one: {
+    object: objTsudoiSub,
+    metadata: {
+      apiName: "posts",
+      displayName: "posts",
+      pluralDisplayName: "posts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTsudoiPost,
+    metadata: {
+      apiName: "subForum",
+      displayName: "subForum",
+      pluralDisplayName: "subForum",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkRelayBroadcastsEvent = defineLink({
@@ -334,20 +388,85 @@ export const linkRelayBroadcastsEvent = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "relayId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tsudoiForumToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tsudoiForumGovernedRecords",
+      displayName: "tsudoiForumGovernedRecords",
+      pluralDisplayName: "tsudoiForumGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTsudoiIdentity,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tsudoiForumToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tsudoiForumDomainItems",
+      displayName: "tsudoiForumDomainItems",
+      pluralDisplayName: "tsudoiForumDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTsudoiIdentity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterSubForum = defineCreateObjectAction({
+  objectType: objTsudoiSub,
+  apiName: "register-sub-forum",
+  displayName: "Register Sub-Forum",
+  description: "Creates a new sub-forum with a given name and description, making it available for posts.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    name: reqStr(),
+    description: reqStr(),
+    isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionPublishPostEvent = defineCreateObjectAction({
   objectType: objTsudoiPost,
   apiName: "publish-post-event",
-  displayName: "Publish Post",
-  description: "Creates a new signed Nostr event for a forum post and broadcasts it to configured relays.",
+  displayName: "Publish Post Event",
+  description: "Creates a new signed Nostr post event with title and body content, broadcast to configured relays.",
   status: "active",
   parameterConfiguration: {
-    postId: reqStr(),
-    authorPubkey: reqStr(),
+    entityId: reqStr(),
     title: reqStr(),
     body: reqStr(),
+    voteScore: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -360,13 +479,13 @@ export const actionReplyToThread = defineCreateObjectAction({
   objectType: objTsudoiComment,
   apiName: "reply-to-thread",
   displayName: "Reply to Thread",
-  description: "Creates a new comment event as a reply to an existing post or comment.",
+  description: "Creates a new comment reply within an existing post thread or nested under another comment.",
   status: "active",
   parameterConfiguration: {
-    commentId: reqStr(),
-    authorPubkey: reqStr(),
-    parentEventId: reqStr(),
+    entityId: reqStr(),
     body: reqStr(),
+    voteScore: reqInt(),
+    depth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,13 +498,13 @@ export const actionCastVote = defineCreateObjectAction({
   objectType: objTsudoiVote,
   apiName: "cast-vote",
   displayName: "Cast Vote",
-  description: "Records an upvote or downvote as a signed Nostr event on a post or comment.",
+  description: "Records an up or down vote by an identity on a post or comment, updating the aggregate score.",
   status: "active",
   parameterConfiguration: {
-    voteId: reqStr(),
-    voterPubkey: reqStr(),
-    targetEventId: reqStr(),
+    entityId: reqStr(),
     direction: reqStr(),
+    isWithdrawn: reqBool(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,16 +513,16 @@ export const actionCastVote = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterSubForum = defineCreateObjectAction({
-  objectType: objTsudoiSub,
-  apiName: "register-sub-forum",
-  displayName: "Register Sub-Forum",
-  description: "Creates a new sub-forum channel within the tsudoi forum.",
+export const actionGenerateIdentity = defineCreateObjectAction({
+  objectType: objTsudoiIdentity,
+  apiName: "generate-identity",
+  displayName: "Generate Identity",
+  description: "Generates a new Nostr key pair in the browser and registers the resulting identity on the forum.",
   status: "active",
   parameterConfiguration: {
-    subId: reqStr(),
-    subName: reqStr(),
-    description: reqStr(),
+    entityId: reqStr(),
+    publicKey: reqStr(),
+    displayName: reqStr(),
     isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -417,32 +536,13 @@ export const actionAnnounceRelay = defineCreateObjectAction({
   objectType: objTsudoiRelay,
   apiName: "announce-relay",
   displayName: "Announce Relay",
-  description: "Registers a new Nostr relay endpoint for event broadcast and health monitoring.",
+  description: "Registers or updates a Nostr relay endpoint for event distribution and monitors its availability.",
   status: "active",
   parameterConfiguration: {
-    relayId: reqStr(),
+    entityId: reqStr(),
     relayUrl: reqStr(),
-    relayName: reqStr(),
+    lastSeenAt: reqTs(),
     isOnline: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionGenerateIdentity = defineCreateObjectAction({
-  objectType: objTsudoiIdentity,
-  apiName: "generate-identity",
-  displayName: "Generate Identity",
-  description: "Generates a new key pair in the browser for user authentication without server involvement.",
-  status: "active",
-  parameterConfiguration: {
-    identityId: reqStr(),
-    pubkey: reqStr(),
-    displayName: reqStr(),
-    hasNip07: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

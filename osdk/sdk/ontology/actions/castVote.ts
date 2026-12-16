@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace castVote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace castVote {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,8 +53,26 @@ export namespace castVote {
       nullable: false;
       type: 'string';
     };
-    targetEventId: {
-      displayName: 'TargetEventId';
+    isWithdrawn: {
+      displayName: 'IsWithdrawn';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,49 +89,43 @@ export namespace castVote {
       nullable: false;
       type: 'string';
     };
-    voteId: {
-      displayName: 'VoteId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    voterPubkey: {
-      displayName: 'VoterPubkey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Records an upvote or downvote as a signed Nostr event on a post or comment.
+   * Records an up or down vote by an identity on a post or comment, updating the aggregate score.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly direction: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetEventId: ActionParam.PrimitiveType<'string'>;
+    readonly isWithdrawn: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly voteId: ActionParam.PrimitiveType<'string'>;
-
-    readonly voterPubkey: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records an upvote or downvote as a signed Nostr event on a post or comment.
+     * Records an up or down vote by an identity on a post or comment, updating the aggregate score.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: castVote.Params,
@@ -116,27 +140,30 @@ export namespace castVote {
 }
 
 /**
- * Records an upvote or downvote as a signed Nostr event on a post or comment.
+ * Records an up or down vote by an identity on a post or comment, updating the aggregate score.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} direction
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} targetEventId
+ * @param {ActionParam.PrimitiveType<"boolean">} isWithdrawn
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} voteId
- * @param {ActionParam.PrimitiveType<"string">} voterPubkey
  */
 export interface castVote extends ActionDefinition<castVote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'castVote';
-    description: 'Records an upvote or downvote as a signed Nostr event on a post or comment.';
+    description: 'Records an up or down vote by an identity on a post or comment, updating the aggregate score.';
     displayName: 'Cast Vote';
     modifiedEntities: {
       TsudoiVote: {

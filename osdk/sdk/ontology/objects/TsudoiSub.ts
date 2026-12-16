@@ -17,23 +17,31 @@ import type {
 
 export namespace TsudoiSub {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'description'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'postId'
-    | 'subId'
-    | 'subName'
+    | 'name'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly subForums: $SingleLinkAccessor<TsudoiPost>;
+    readonly posts: TsudoiPost.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +63,12 @@ export namespace TsudoiSub {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +87,21 @@ export namespace TsudoiSub {
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'Name'
      */
-    readonly postId: $PropType['string'] | undefined;
+    readonly name: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +135,16 @@ export interface TsudoiSub extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsudoiSub';
-  primaryKeyApiName: 'subId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsudoiSub.ObjectSet;
     props: TsudoiSub.Props;
     linksType: TsudoiSub.Links;
     strictProps: TsudoiSub.StrictProps;
-    requiredProps: 'subId';
+    requiredProps: 'entityId';
     apiName: 'TsudoiSub';
-    description: 'A named community channel within the tsudoi forum, analogous to a Reddit subreddit.';
+    description: 'A named sub-forum (sub) that groups related discussion threads under a common topic.';
     displayName: 'Sub-Forum';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface TsudoiSub extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      subForums: $ObjectMetadata.Link<TsudoiPost, false>;
+      posts: $ObjectMetadata.Link<TsudoiPost, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'subId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +192,12 @@ export interface TsudoiSub extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +216,21 @@ export interface TsudoiSub extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'Name'
        */
-      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      name: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubId'
+       *   display name: 'OntologyVerificationState'
        */
-      subId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubName'
+       *   display name: 'RepositoryAnchorId'
        */
-      subName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +246,7 @@ export interface TsudoiSub extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsudoiSub';
     status: 'ACTIVE';
-    titleProperty: 'subId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const TsudoiSub = {
   type: 'object',
   apiName: 'TsudoiSub',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'subId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsudoiSub',

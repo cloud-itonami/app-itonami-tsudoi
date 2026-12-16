@@ -17,15 +17,18 @@ import type {
 
 export namespace TsudoiRelay {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'eventCount'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOnline'
     | 'lastSeenAt'
-    | 'relayId'
-    | 'relayName'
+    | 'ontologyVerificationState'
     | 'relayUrl'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace TsudoiRelay {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +55,18 @@ export namespace TsudoiRelay {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EventCount'
+     */
+    readonly eventCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +94,21 @@ export namespace TsudoiRelay {
     /**
      *   property status: active
      *
-     *   display name: 'RelayId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relayId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'RelayName'
-     */
-    readonly relayName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RelayUrl'
      */
     readonly relayUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface TsudoiRelay extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsudoiRelay';
-  primaryKeyApiName: 'relayId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsudoiRelay.ObjectSet;
     props: TsudoiRelay.Props;
     linksType: TsudoiRelay.Links;
     strictProps: TsudoiRelay.StrictProps;
-    requiredProps: 'relayId';
+    requiredProps: 'entityId';
     apiName: 'TsudoiRelay';
-    description: 'An independent Nostr relay node that receives and broadcasts tsudoi events.';
+    description: 'An independent Nostr relay node that receives and broadcasts tsudoi forum events.';
     displayName: 'Nostr Relay';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface TsudoiRelay extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       broadcastPosts: $ObjectMetadata.Link<TsudoiPost, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'relayId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +190,18 @@ export interface TsudoiRelay extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EventCount'
+       */
+      eventCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +229,21 @@ export interface TsudoiRelay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RelayId'
+       *   display name: 'OntologyVerificationState'
        */
-      relayId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RelayName'
-       */
-      relayName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RelayUrl'
        */
       relayUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface TsudoiRelay extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsudoiRelay';
     status: 'ACTIVE';
-    titleProperty: 'relayId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const TsudoiRelay = {
   type: 'object',
   apiName: 'TsudoiRelay',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'relayId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsudoiRelay',

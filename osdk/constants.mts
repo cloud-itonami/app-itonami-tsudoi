@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.tsudoiforum" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiTsudoi" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Tsudoi Forum Ontology" as const;
-export const ONTOLOGY_SUMMARY = "A decentralized Reddit-style forum ontology modeling posts, comments, votes, and relay broadcasts as signed Nostr events served from IPFS." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "A decentralized Reddit-style forum ontology modeling identities, posts, threaded comments, votes, sub-forums, and relay distribution over Nostr events." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "tsudoiForumToRepositoryAnchor",
+    "fromObject": "TsudoiIdentity",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "tsudoiForumToCanonicalParent",
+    "fromObject": "TsudoiIdentity",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
 export const SDK_PACKAGE_NAME = "@itonami/tsudoi-forum-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,37 +39,37 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "TsudoiPost": "postId",
-  "TsudoiComment": "commentId",
-  "TsudoiVote": "voteId",
-  "TsudoiSub": "subId",
-  "TsudoiRelay": "relayId",
-  "TsudoiIdentity": "identityId"
+  "TsudoiIdentity": "entityId",
+  "TsudoiPost": "entityId",
+  "TsudoiComment": "entityId",
+  "TsudoiVote": "entityId",
+  "TsudoiSub": "entityId",
+  "TsudoiRelay": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
+  "register-sub-forum": {
+    "objectType": "TsudoiSub",
+    "primaryKey": "entityId"
+  },
   "publish-post-event": {
     "objectType": "TsudoiPost",
-    "primaryKey": "postId"
+    "primaryKey": "entityId"
   },
   "reply-to-thread": {
     "objectType": "TsudoiComment",
-    "primaryKey": "commentId"
+    "primaryKey": "entityId"
   },
   "cast-vote": {
     "objectType": "TsudoiVote",
-    "primaryKey": "voteId"
-  },
-  "register-sub-forum": {
-    "objectType": "TsudoiSub",
-    "primaryKey": "subId"
-  },
-  "announce-relay": {
-    "objectType": "TsudoiRelay",
-    "primaryKey": "relayId"
+    "primaryKey": "entityId"
   },
   "generate-identity": {
     "objectType": "TsudoiIdentity",
-    "primaryKey": "identityId"
+    "primaryKey": "entityId"
+  },
+  "announce-relay": {
+    "objectType": "TsudoiRelay",
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
