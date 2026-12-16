@@ -11,20 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishPostEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    authorPubkey: {
-      displayName: 'AuthorPubkey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     body: {
       displayName: 'Body';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    commentId: {
-      displayName: 'CommentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -41,6 +35,12 @@ export namespace publishPostEvent {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,38 +53,20 @@ export namespace publishPostEvent {
       nullable: false;
       type: 'string';
     };
-    identityId: {
-      displayName: 'IdentityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    ipfsCid: {
-      displayName: 'IpfsCid';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isDeleted: {
-      displayName: 'IsDeleted';
+    isLocked: {
+      displayName: 'IsLocked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    postId: {
-      displayName: 'PostId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    relayId: {
-      displayName: 'RelayId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    subName: {
-      displayName: 'SubName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -107,43 +89,37 @@ export namespace publishPostEvent {
       nullable: false;
       type: 'string';
     };
-    voteId: {
-      displayName: 'VoteId';
+    voteScore: {
+      displayName: 'VoteScore';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'integer';
     };
   };
 
   /**
-   * Creates a new signed Nostr event for a forum post and broadcasts it to configured relays.
+   * Creates a new signed Nostr post event with title and body content, broadcast to configured relays.
    */
   export interface Params {
-    readonly authorPubkey: ActionParam.PrimitiveType<'string'>;
-
     readonly body: ActionParam.PrimitiveType<'string'>;
 
-    readonly commentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly identityId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isLocked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly ipfsCid?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isDeleted?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly postId: ActionParam.PrimitiveType<'string'>;
-
-    readonly relayId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly subName?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -151,13 +127,13 @@ export namespace publishPostEvent {
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly voteId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly voteScore: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new signed Nostr event for a forum post and broadcasts it to configured relays.
+     * Creates a new signed Nostr post event with title and body content, broadcast to configured relays.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishPostEvent.Params,
@@ -172,35 +148,32 @@ export namespace publishPostEvent {
 }
 
 /**
- * Creates a new signed Nostr event for a forum post and broadcasts it to configured relays.
+ * Creates a new signed Nostr post event with title and body content, broadcast to configured relays.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} authorPubkey
  * @param {ActionParam.PrimitiveType<"string">} body
- * @param {ActionParam.PrimitiveType<"string">} [commentId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [identityId]
- * @param {ActionParam.PrimitiveType<"string">} [ipfsCid]
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeleted]
- * @param {ActionParam.PrimitiveType<"string">} postId
- * @param {ActionParam.PrimitiveType<"string">} [relayId]
- * @param {ActionParam.PrimitiveType<"string">} [subName]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isLocked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [voteId]
+ * @param {ActionParam.PrimitiveType<"integer">} voteScore
  */
 export interface publishPostEvent extends ActionDefinition<publishPostEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishPostEvent';
-    description: 'Creates a new signed Nostr event for a forum post and broadcasts it to configured relays.';
-    displayName: 'Publish Post';
+    description: 'Creates a new signed Nostr post event with title and body content, broadcast to configured relays.';
+    displayName: 'Publish Post Event';
     modifiedEntities: {
       TsudoiPost: {
         created: true;

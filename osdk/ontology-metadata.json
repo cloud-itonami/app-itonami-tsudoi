@@ -2,7 +2,7 @@
   "actionTypes": {
     "announce-relay": {
       "apiName": "announce-relay",
-      "description": "Registers a new Nostr relay endpoint for event broadcast and health monitoring.",
+      "description": "Registers or updates a Nostr relay endpoint for event distribution and monitors its availability.",
       "displayName": "Announce Relay",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -27,6 +36,24 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EventCount",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -106,25 +133,16 @@
           },
           "description": "",
           "displayName": "LastSeenAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "relayId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RelayId",
-          "required": true,
-          "typeClasses": []
-        },
-        "relayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RelayName",
-          "required": true,
           "typeClasses": []
         },
         "relayUrl": {
@@ -134,6 +152,15 @@
           "description": "",
           "displayName": "RelayUrl",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "cast-vote": {
       "apiName": "cast-vote",
-      "description": "Records an upvote or downvote as a signed Nostr event on a post or comment.",
+      "description": "Records an up or down vote by an identity on a post or comment, updating the aggregate score.",
       "displayName": "Cast Vote",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,6 +232,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -258,12 +303,39 @@
             }
           }
         },
-        "targetEventId": {
+        "isWithdrawn": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsWithdrawn",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetEventId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -284,24 +356,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "voteId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VoteId",
-          "required": true,
-          "typeClasses": []
-        },
-        "voterPubkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VoterPubkey",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.cast-vote",
@@ -309,7 +363,7 @@
     },
     "generate-identity": {
       "apiName": "generate-identity",
-      "description": "Generates a new key pair in the browser for user authentication without server involvement.",
+      "description": "Generates a new Nostr key pair in the browser and registers the resulting identity on the forum.",
       "displayName": "Generate Identity",
       "operations": [
         {
@@ -318,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -345,364 +408,12 @@
           "required": true,
           "typeClasses": []
         },
-        "executionMode": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "hasNip07": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HasNip07",
-          "required": true,
-          "typeClasses": []
-        },
-        "identityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IdentityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "pubkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Pubkey",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.generate-identity",
-      "status": "ACTIVE"
-    },
-    "publish-post-event": {
-      "apiName": "publish-post-event",
-      "description": "Creates a new signed Nostr event for a forum post and broadcasts it to configured relays.",
-      "displayName": "Publish Post",
-      "operations": [
-        {
-          "objectTypeApiName": "TsudoiPost",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "authorPubkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AuthorPubkey",
-          "required": true,
-          "typeClasses": []
-        },
-        "body": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Body",
-          "required": true,
-          "typeClasses": []
-        },
-        "commentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CommentId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "identityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IdentityId",
-          "required": false,
-          "typeClasses": []
-        },
-        "ipfsCid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IpfsCid",
-          "required": false,
-          "typeClasses": []
-        },
-        "isDeleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDeleted",
-          "required": false,
-          "typeClasses": []
-        },
-        "postId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PostId",
-          "required": true,
-          "typeClasses": []
-        },
-        "relayId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RelayId",
-          "required": false,
-          "typeClasses": []
-        },
-        "subName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SubName",
-          "required": false,
-          "typeClasses": []
-        },
-        "title": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Title",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "voteId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VoteId",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.publish-post-event",
-      "status": "ACTIVE"
-    },
-    "register-sub-forum": {
-      "apiName": "register-sub-forum",
-      "description": "Creates a new sub-forum channel within the tsudoi forum.",
-      "displayName": "Register Sub-Forum",
-      "operations": [
-        {
-          "objectTypeApiName": "TsudoiSub",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "description": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Description",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,31 +488,31 @@
           "required": true,
           "typeClasses": []
         },
-        "postId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "subId": {
+        "publicKey": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubId",
+          "displayName": "PublicKey",
           "required": true,
           "typeClasses": []
         },
-        "subName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubName",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -823,29 +534,20 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-sub-forum",
+      "rid": "ri.action.generate-identity",
       "status": "ACTIVE"
     },
-    "reply-to-thread": {
-      "apiName": "reply-to-thread",
-      "description": "Creates a new comment event as a reply to an existing post or comment.",
-      "displayName": "Reply to Thread",
+    "publish-post-event": {
+      "apiName": "publish-post-event",
+      "description": "Creates a new signed Nostr post event with title and body content, broadcast to configured relays.",
+      "displayName": "Publish Post Event",
       "operations": [
         {
-          "objectTypeApiName": "TsudoiComment",
+          "objectTypeApiName": "TsudoiPost",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "authorPubkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AuthorPubkey",
-          "required": true,
-          "typeClasses": []
-        },
         "body": {
           "dataType": {
             "type": "string"
@@ -855,13 +557,13 @@
           "required": true,
           "typeClasses": []
         },
-        "commentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommentId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -873,21 +575,21 @@
           "required": true,
           "typeClasses": []
         },
-        "depth": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Depth",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -953,13 +655,225 @@
             }
           }
         },
-        "parentEventId": {
+        "isLocked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsLocked",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParentEventId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
           "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "voteScore": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VoteScore",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-post-event",
+      "status": "ACTIVE"
+    },
+    "register-sub-forum": {
+      "apiName": "register-sub-forum",
+      "description": "Creates a new sub-forum with a given name and description, making it available for posts.",
+      "displayName": "Register Sub-Forum",
+      "operations": [
+        {
+          "objectTypeApiName": "TsudoiSub",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "description": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Description",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -981,123 +895,291 @@
           "typeClasses": []
         }
       },
+      "rid": "ri.action.register-sub-forum",
+      "status": "ACTIVE"
+    },
+    "reply-to-thread": {
+      "apiName": "reply-to-thread",
+      "description": "Creates a new comment reply within an existing post thread or nested under another comment.",
+      "displayName": "Reply to Thread",
+      "operations": [
+        {
+          "objectTypeApiName": "TsudoiComment",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "body": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Body",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "depth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Depth",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "voteScore": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VoteScore",
+          "required": true,
+          "typeClasses": []
+        }
+      },
       "rid": "ri.action.reply-to-thread",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tsudoi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "TsudoiComment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1106,10 +1188,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "comments",
-          "cardinality": "MANY",
-          "displayName": "comments",
-          "linkTypeRid": "ri.TsudoiComment.comment-replies-to-post.TsudoiPost",
+          "apiName": "parentPost",
+          "cardinality": "ONE",
+          "displayName": "parentPost",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TsudoiPost.post-has-comment.TsudoiComment",
           "objectTypeApiName": "TsudoiPost",
           "status": "ACTIVE"
         }
@@ -1118,28 +1201,16 @@
         "aliases": [],
         "apiName": "TsudoiComment",
         "datasources": [],
-        "description": "A signed Nostr event representing a reply or comment on a post or another comment.",
-        "displayName": "Threaded Comment",
+        "description": "A signed Nostr event representing a reply within a threaded discussion on the forum.",
+        "displayName": "Thread Comment",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "commentId",
+        "primaryKey": "entityId",
         "properties": {
-          "authorPubkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AuthorPubkey",
-            "rid": "ri.TsudoiComment.authorPubkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "body": {
             "dataType": {
               "type": "string"
@@ -1152,12 +1223,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "commentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommentId",
-            "rid": "ri.TsudoiComment.commentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsudoiComment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1200,6 +1271,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsudoiComment.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1224,12 +1307,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentEventId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentEventId",
-            "rid": "ri.TsudoiComment.parentEventId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsudoiComment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsudoiComment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1259,18 +1354,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "voteScore": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VoteScore",
+            "rid": "ri.TsudoiComment.voteScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TsudoiComment",
         "status": "ACTIVE",
-        "titleProperty": "commentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsudoiIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1285,22 +1392,60 @@
           "linkTypeRid": "ri.TsudoiIdentity.identity-authored-post.TsudoiPost",
           "objectTypeApiName": "TsudoiPost",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "castVotes",
+          "cardinality": "MANY",
+          "displayName": "castVotes",
+          "linkTypeRid": "ri.TsudoiIdentity.identity-cast-vote.TsudoiVote",
+          "objectTypeApiName": "TsudoiVote",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsudoi-forum-to-repository-anchor.TsudoiIdentity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsudoi-forum-to-canonical-parent.TsudoiIdentity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "TsudoiIdentity",
         "datasources": [],
-        "description": "A key pair generated in the browser (or via NIP-07 extension) that identifies a tsudoi user without ever leaving the actor.",
-        "displayName": "Browser Identity",
+        "description": "A browser-generated or imported Nostr key pair representing a unique participant on the tsudoi forum.",
+        "displayName": "Forum Identity",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "identityId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsudoiIdentity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1337,6 +1482,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsudoiIdentity.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1361,36 +1518,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasNip07": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasNip07",
-            "rid": "ri.TsudoiIdentity.hasNip07",
+            "displayName": "IsActive",
+            "rid": "ri.TsudoiIdentity.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "identityId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IdentityId",
-            "rid": "ri.TsudoiIdentity.identityId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsudoiIdentity.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pubkey": {
+          "publicKey": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Pubkey",
-            "rid": "ri.TsudoiIdentity.pubkey",
+            "displayName": "PublicKey",
+            "rid": "ri.TsudoiIdentity.publicKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsudoiIdentity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1424,14 +1593,14 @@
         },
         "rid": "ri.TsudoiIdentity",
         "status": "ACTIVE",
-        "titleProperty": "identityId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsudoiPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1440,45 +1609,36 @@
       },
       "linkTypes": [
         {
-          "apiName": "posts",
+          "apiName": "comments",
           "cardinality": "MANY",
-          "displayName": "posts",
-          "linkTypeRid": "ri.TsudoiPost.post-belongs-to-sub.TsudoiSub",
-          "objectTypeApiName": "TsudoiSub",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentPost",
-          "cardinality": "ONE",
-          "displayName": "parentPost",
-          "foreignKeyPropertyApiName": "commentId",
-          "linkTypeRid": "ri.TsudoiComment.comment-replies-to-post.TsudoiPost",
+          "displayName": "comments",
+          "linkTypeRid": "ri.TsudoiPost.post-has-comment.TsudoiComment",
           "objectTypeApiName": "TsudoiComment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "votedPost",
-          "cardinality": "ONE",
-          "displayName": "votedPost",
-          "foreignKeyPropertyApiName": "voteId",
-          "linkTypeRid": "ri.TsudoiVote.vote-on-event.TsudoiPost",
-          "objectTypeApiName": "TsudoiVote",
           "status": "ACTIVE"
         },
         {
           "apiName": "authorIdentity",
           "cardinality": "ONE",
           "displayName": "authorIdentity",
-          "foreignKeyPropertyApiName": "identityId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TsudoiIdentity.identity-authored-post.TsudoiPost",
           "objectTypeApiName": "TsudoiIdentity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "subForum",
+          "cardinality": "ONE",
+          "displayName": "subForum",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TsudoiSub.sub-contains-post.TsudoiPost",
+          "objectTypeApiName": "TsudoiSub",
           "status": "ACTIVE"
         },
         {
           "apiName": "sourceRelay",
           "cardinality": "ONE",
           "displayName": "sourceRelay",
-          "foreignKeyPropertyApiName": "relayId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TsudoiRelay.relay-broadcasts-event.TsudoiPost",
           "objectTypeApiName": "TsudoiRelay",
           "status": "ACTIVE"
@@ -1488,7 +1648,7 @@
         "aliases": [],
         "apiName": "TsudoiPost",
         "datasources": [],
-        "description": "A signed Nostr event representing a top-level post in the tsudoi forum.",
+        "description": "A signed Nostr event representing a top-level discussion thread on the tsudoi forum.",
         "displayName": "Forum Post",
         "icon": {
           "color": "#2D72D2",
@@ -1496,20 +1656,8 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "postId",
+        "primaryKey": "entityId",
         "properties": {
-          "authorPubkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AuthorPubkey",
-            "rid": "ri.TsudoiPost.authorPubkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "body": {
             "dataType": {
               "type": "string"
@@ -1522,12 +1670,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "commentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommentId",
-            "rid": "ri.TsudoiPost.commentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsudoiPost.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1558,6 +1706,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsudoiPost.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1582,72 +1742,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "identityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IdentityId",
-            "rid": "ri.TsudoiPost.identityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ipfsCid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IpfsCid",
-            "rid": "ri.TsudoiPost.ipfsCid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isDeleted": {
+          "isLocked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDeleted",
-            "rid": "ri.TsudoiPost.isDeleted",
+            "displayName": "IsLocked",
+            "rid": "ri.TsudoiPost.isLocked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.TsudoiPost.postId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsudoiPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relayId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelayId",
-            "rid": "ri.TsudoiPost.relayId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "subName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SubName",
-            "rid": "ri.TsudoiPost.subName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsudoiPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1690,12 +1814,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "voteId": {
+          "voteScore": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "VoteId",
-            "rid": "ri.TsudoiPost.voteId",
+            "displayName": "VoteScore",
+            "rid": "ri.TsudoiPost.voteScore",
             "status": {
               "type": "active"
             },
@@ -1705,14 +1829,14 @@
         },
         "rid": "ri.TsudoiPost",
         "status": "ACTIVE",
-        "titleProperty": "postId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsudoiRelay": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1733,7 +1857,7 @@
         "aliases": [],
         "apiName": "TsudoiRelay",
         "datasources": [],
-        "description": "An independent Nostr relay node that receives and broadcasts tsudoi events.",
+        "description": "An independent Nostr relay node that receives and broadcasts tsudoi forum events.",
         "displayName": "Nostr Relay",
         "icon": {
           "color": "#2D72D2",
@@ -1741,8 +1865,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "relayId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsudoiRelay.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1761,6 +1897,30 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TsudoiRelay.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsudoiRelay.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EventCount",
+            "rid": "ri.TsudoiRelay.eventCount",
             "status": {
               "type": "active"
             },
@@ -1815,24 +1975,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relayId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelayId",
-            "rid": "ri.TsudoiRelay.relayId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "relayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RelayName",
-            "rid": "ri.TsudoiRelay.relayName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsudoiRelay.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1845,6 +1993,18 @@
             },
             "displayName": "RelayUrl",
             "rid": "ri.TsudoiRelay.relayUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsudoiRelay.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1878,14 +2038,14 @@
         },
         "rid": "ri.TsudoiRelay",
         "status": "ACTIVE",
-        "titleProperty": "relayId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsudoiSub": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1894,11 +2054,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "subForums",
-          "cardinality": "ONE",
-          "displayName": "subForums",
-          "foreignKeyPropertyApiName": "postId",
-          "linkTypeRid": "ri.TsudoiPost.post-belongs-to-sub.TsudoiSub",
+          "apiName": "posts",
+          "cardinality": "MANY",
+          "displayName": "posts",
+          "linkTypeRid": "ri.TsudoiSub.sub-contains-post.TsudoiPost",
           "objectTypeApiName": "TsudoiPost",
           "status": "ACTIVE"
         }
@@ -1907,7 +2066,7 @@
         "aliases": [],
         "apiName": "TsudoiSub",
         "datasources": [],
-        "description": "A named community channel within the tsudoi forum, analogous to a Reddit subreddit.",
+        "description": "A named sub-forum (sub) that groups related discussion threads under a common topic.",
         "displayName": "Sub-Forum",
         "icon": {
           "color": "#2D72D2",
@@ -1915,8 +2074,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "subId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsudoiSub.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1947,6 +2118,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TsudoiSub.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsudoiSub.entityId",
             "status": {
               "type": "active"
             },
@@ -1989,36 +2172,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "name": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.TsudoiSub.postId",
+            "displayName": "Name",
+            "rid": "ri.TsudoiSub.name",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubId",
-            "rid": "ri.TsudoiSub.subId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsudoiSub.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubName",
-            "rid": "ri.TsudoiSub.subName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsudoiSub.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2052,14 +2235,14 @@
         },
         "rid": "ri.TsudoiSub",
         "status": "ACTIVE",
-        "titleProperty": "subId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsudoiVote": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2068,11 +2251,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "votes",
-          "cardinality": "MANY",
-          "displayName": "votes",
-          "linkTypeRid": "ri.TsudoiVote.vote-on-event.TsudoiPost",
-          "objectTypeApiName": "TsudoiPost",
+          "apiName": "votingIdentity",
+          "cardinality": "ONE",
+          "displayName": "votingIdentity",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TsudoiIdentity.identity-cast-vote.TsudoiVote",
+          "objectTypeApiName": "TsudoiIdentity",
           "status": "ACTIVE"
         }
       ],
@@ -2080,16 +2264,28 @@
         "aliases": [],
         "apiName": "TsudoiVote",
         "datasources": [],
-        "description": "A signed Nostr event representing a single upvote or downvote on a post or comment.",
-        "displayName": "Up/Down Vote",
+        "description": "A signed Nostr event recording a single up or down vote by an identity on a post or comment.",
+        "displayName": "Forum Vote",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "voteId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsudoiVote.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2126,6 +2322,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsudoiVote.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2150,12 +2358,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetEventId": {
+          "isWithdrawn": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsWithdrawn",
+            "rid": "ri.TsudoiVote.isWithdrawn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetEventId",
-            "rid": "ri.TsudoiVote.targetEventId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsudoiVote.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsudoiVote.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.TsudoiVote.statusLabel",
             "status": {
               "type": "active"
             },
@@ -2185,25 +2429,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "voteId": {
+          }
+        },
+        "rid": "ri.TsudoiVote",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsudoiForumGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tsudoiForumGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsudoi-forum-to-repository-anchor.TsudoiIdentity",
+          "objectTypeApiName": "TsudoiIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VoteId",
-            "rid": "ri.TsudoiVote.voteId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "voterPubkey": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VoterPubkey",
-            "rid": "ri.TsudoiVote.voterPubkey",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2211,59 +2500,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.TsudoiVote",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "voteId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsudoiForumDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tsudoiForumDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsudoi-forum-to-canonical-parent.TsudoiIdentity",
+          "objectTypeApiName": "TsudoiIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTsudoi",
-    "description": "A decentralized Reddit-style forum ontology modeling posts, comments, votes, and relay broadcasts as signed Nostr events served from IPFS.",
+    "description": "A decentralized Reddit-style forum ontology modeling identities, posts, threaded comments, votes, sub-forums, and relay distribution over Nostr events.",
     "displayName": "Tsudoi Forum Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsudoi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

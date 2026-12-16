@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace announceRelay {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,18 @@ export namespace announceRelay {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    eventCount: {
+      displayName: 'EventCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -44,25 +62,25 @@ export namespace announceRelay {
     lastSeenAt: {
       displayName: 'LastSeenAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    relayId: {
-      displayName: 'RelayId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    relayName: {
-      displayName: 'RelayName';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     relayUrl: {
       displayName: 'RelayUrl';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,12 +98,18 @@ export namespace announceRelay {
   };
 
   /**
-   * Registers a new Nostr relay endpoint for event broadcast and health monitoring.
+   * Registers or updates a Nostr relay endpoint for event distribution and monitors its availability.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly eventCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -93,13 +117,13 @@ export namespace announceRelay {
 
     readonly isOnline: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastSeenAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSeenAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly relayId: ActionParam.PrimitiveType<'string'>;
-
-    readonly relayName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly relayUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace announceRelay {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new Nostr relay endpoint for event broadcast and health monitoring.
+     * Registers or updates a Nostr relay endpoint for event distribution and monitors its availability.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: announceRelay.Params,
@@ -124,28 +148,31 @@ export namespace announceRelay {
 }
 
 /**
- * Registers a new Nostr relay endpoint for event broadcast and health monitoring.
+ * Registers or updates a Nostr relay endpoint for event distribution and monitors its availability.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} [eventCount]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isOnline
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSeenAt]
- * @param {ActionParam.PrimitiveType<"string">} relayId
- * @param {ActionParam.PrimitiveType<"string">} relayName
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastSeenAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} relayUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface announceRelay extends ActionDefinition<announceRelay.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'announceRelay';
-    description: 'Registers a new Nostr relay endpoint for event broadcast and health monitoring.';
+    description: 'Registers or updates a Nostr relay endpoint for event distribution and monitors its availability.';
     displayName: 'Announce Relay';
     modifiedEntities: {
       TsudoiRelay: {

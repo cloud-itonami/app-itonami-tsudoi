@@ -1,10 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TsudoiSub } from './TsudoiSub.js';
 import type { TsudoiComment } from './TsudoiComment.js';
-import type { TsudoiVote } from './TsudoiVote.js';
 import type { TsudoiIdentity } from './TsudoiIdentity.js';
+import type { TsudoiSub } from './TsudoiSub.js';
 import type { TsudoiRelay } from './TsudoiRelay.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -21,39 +20,29 @@ import type {
 
 export namespace TsudoiPost {
   export type PropertyKeys =
-    | 'authorPubkey'
     | 'body'
-    | 'commentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityId'
-    | 'ipfsCid'
-    | 'isDeleted'
-    | 'postId'
-    | 'relayId'
-    | 'subName'
+    | 'isLocked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voteId';
+    | 'voteScore';
 
   export interface Links {
     readonly authorIdentity: $SingleLinkAccessor<TsudoiIdentity>;
-    readonly parentPost: $SingleLinkAccessor<TsudoiComment>;
-    readonly posts: TsudoiSub.ObjectSet;
+    readonly comments: TsudoiComment.ObjectSet;
     readonly sourceRelay: $SingleLinkAccessor<TsudoiRelay>;
-    readonly votedPost: $SingleLinkAccessor<TsudoiVote>;
+    readonly subForum: $SingleLinkAccessor<TsudoiSub>;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AuthorPubkey'
-     */
-    readonly authorPubkey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +52,9 @@ export namespace TsudoiPost {
     /**
      *   property status: active
      *
-     *   display name: 'CommentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,6 +70,12 @@ export namespace TsudoiPost {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -93,39 +88,21 @@ export namespace TsudoiPost {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityId'
+     *   display name: 'IsLocked'
      */
-    readonly identityId: $PropType['string'] | undefined;
+    readonly isLocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IpfsCid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ipfsCid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDeleted'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isDeleted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PostId'
-     */
-    readonly postId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'RelayId'
-     */
-    readonly relayId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubName'
-     */
-    readonly subName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -147,9 +124,9 @@ export namespace TsudoiPost {
     /**
      *   property status: active
      *
-     *   display name: 'VoteId'
+     *   display name: 'VoteScore'
      */
-    readonly voteId: $PropType['string'] | undefined;
+    readonly voteScore: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -171,16 +148,16 @@ export interface TsudoiPost extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsudoiPost';
-  primaryKeyApiName: 'postId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsudoiPost.ObjectSet;
     props: TsudoiPost.Props;
     linksType: TsudoiPost.Links;
     strictProps: TsudoiPost.StrictProps;
-    requiredProps: 'postId';
+    requiredProps: 'entityId';
     apiName: 'TsudoiPost';
-    description: 'A signed Nostr event representing a top-level post in the tsudoi forum.';
+    description: 'A signed Nostr event representing a top-level discussion thread on the tsudoi forum.';
     displayName: 'Forum Post';
     icon: {
       type: 'blueprint';
@@ -189,28 +166,21 @@ export interface TsudoiPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       authorIdentity: $ObjectMetadata.Link<TsudoiIdentity, false>;
-      parentPost: $ObjectMetadata.Link<TsudoiComment, false>;
-      posts: $ObjectMetadata.Link<TsudoiSub, true>;
+      comments: $ObjectMetadata.Link<TsudoiComment, true>;
       sourceRelay: $ObjectMetadata.Link<TsudoiRelay, false>;
-      votedPost: $ObjectMetadata.Link<TsudoiVote, false>;
+      subForum: $ObjectMetadata.Link<TsudoiSub, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AuthorPubkey'
-       */
-      authorPubkey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,9 +190,9 @@ export interface TsudoiPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommentId'
+       *   display name: 'CanonicalTargetId'
        */
-      commentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,6 +208,12 @@ export interface TsudoiPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -250,39 +226,21 @@ export interface TsudoiPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityId'
+       *   display name: 'IsLocked'
        */
-      identityId: $PropertyDef<'string', 'nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IpfsCid'
+       *   display name: 'OntologyVerificationState'
        */
-      ipfsCid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDeleted'
+       *   display name: 'RepositoryAnchorId'
        */
-      isDeleted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PostId'
-       */
-      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RelayId'
-       */
-      relayId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubName'
-       */
-      subName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -304,13 +262,13 @@ export interface TsudoiPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoteId'
+       *   display name: 'VoteScore'
        */
-      voteId: $PropertyDef<'string', 'nullable', 'single'>;
+      voteScore: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.TsudoiPost';
     status: 'ACTIVE';
-    titleProperty: 'postId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -320,7 +278,7 @@ export const TsudoiPost = {
   type: 'object',
   apiName: 'TsudoiPost',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsudoiPost',

@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TsudoiPost } from './TsudoiPost.js';
+import type { TsudoiVote } from './TsudoiVote.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,22 +20,34 @@ import type {
 
 export namespace TsudoiIdentity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasNip07'
-    | 'identityId'
-    | 'pubkey'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'publicKey'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly authoredPosts: TsudoiPost.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly castVotes: TsudoiVote.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +69,12 @@ export namespace TsudoiIdentity {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,21 +87,27 @@ export namespace TsudoiIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'HasNip07'
+     *   display name: 'IsActive'
      */
-    readonly hasNip07: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IdentityId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly identityId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Pubkey'
+     *   display name: 'PublicKey'
      */
-    readonly pubkey: $PropType['string'] | undefined;
+    readonly publicKey: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,17 +141,17 @@ export interface TsudoiIdentity extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsudoiIdentity';
-  primaryKeyApiName: 'identityId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsudoiIdentity.ObjectSet;
     props: TsudoiIdentity.Props;
     linksType: TsudoiIdentity.Links;
     strictProps: TsudoiIdentity.StrictProps;
-    requiredProps: 'identityId';
+    requiredProps: 'entityId';
     apiName: 'TsudoiIdentity';
-    description: 'A key pair generated in the browser (or via NIP-07 extension) that identifies a tsudoi user without ever leaving the actor.';
-    displayName: 'Browser Identity';
+    description: 'A browser-generated or imported Nostr key pair representing a unique participant on the tsudoi forum.';
+    displayName: 'Forum Identity';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -132,18 +159,27 @@ export interface TsudoiIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       authoredPosts: $ObjectMetadata.Link<TsudoiPost, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      castVotes: $ObjectMetadata.Link<TsudoiVote, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'identityId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,6 +201,12 @@ export interface TsudoiIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -177,21 +219,27 @@ export interface TsudoiIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasNip07'
+       *   display name: 'IsActive'
        */
-      hasNip07: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IdentityId'
+       *   display name: 'OntologyVerificationState'
        */
-      identityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Pubkey'
+       *   display name: 'PublicKey'
        */
-      pubkey: $PropertyDef<'string', 'nullable', 'single'>;
+      publicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +255,7 @@ export interface TsudoiIdentity extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsudoiIdentity';
     status: 'ACTIVE';
-    titleProperty: 'identityId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +265,7 @@ export const TsudoiIdentity = {
   type: 'object',
   apiName: 'TsudoiIdentity',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'identityId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsudoiIdentity',

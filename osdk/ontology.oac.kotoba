@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-tsudoi")
   (:iri-base "https://itonami.cloud/ns/tsudoi-forum#")
-
-  (class :tsudoi-forum/TsudoiPost
-    (:extends [:kotoba/Resource])
-    (:implements [:tsudoi-forum/DomainGovernedArtifact])
-    (:primary-key :tsudoi-forum/postId)
-    (:required [:tsudoi-forum/postId :tsudoi-forum/authorPubkey :tsudoi-forum/title :tsudoi-forum/body :tsudoi-forum/subName :tsudoi-forum/ipfsCid :tsudoi-forum/isDeleted :tsudoi-forum/commentId :tsudoi-forum/voteId :tsudoi-forum/identityId :tsudoi-forum/relayId])
-    (:invariant "Every post, comment, and vote must carry a valid cryptographic signature from the author's public key.")
-    (:meaning "Core data primitive"))
-
-  (class :tsudoi-forum/TsudoiComment
-    (:extends [:kotoba/Resource])
-    (:implements [:tsudoi-forum/DomainGovernedArtifact])
-    (:primary-key :tsudoi-forum/commentId)
-    (:required [:tsudoi-forum/commentId :tsudoi-forum/authorPubkey :tsudoi-forum/parentEventId :tsudoi-forum/body :tsudoi-forum/depth])
-    (:invariant "A published event must be broadcast to at least one relay before being considered committed to the network.")
-    (:meaning "Distribution mechanism"))
-
-  (class :tsudoi-forum/TsudoiVote
-    (:extends [:kotoba/Resource])
-    (:implements [:tsudoi-forum/DomainGovernedArtifact])
-    (:primary-key :tsudoi-forum/voteId)
-    (:required [:tsudoi-forum/voteId :tsudoi-forum/voterPubkey :tsudoi-forum/targetEventId :tsudoi-forum/direction])
-    (:invariant "The rendered site bundle must be addressable by its IPFS content hash, ensuring byte-for-byte reproducibility.")
-    (:meaning "Immutability anchor"))
-
-  (class :tsudoi-forum/TsudoiSub
-    (:extends [:kotoba/Resource])
-    (:implements [:tsudoi-forum/DomainGovernedArtifact])
-    (:primary-key :tsudoi-forum/subId)
-    (:required [:tsudoi-forum/subId :tsudoi-forum/subName :tsudoi-forum/description :tsudoi-forum/isActive :tsudoi-forum/postId])
-    (:invariant "Each comment must reference exactly one parent event ID, forming a directed acyclic graph of replies.")
-    (:meaning "Conversation structure"))
-
-  (class :tsudoi-forum/TsudoiRelay
-    (:extends [:kotoba/Resource])
-    (:implements [:tsudoi-forum/DomainGovernedArtifact])
-    (:primary-key :tsudoi-forum/relayId)
-    (:required [:tsudoi-forum/relayId :tsudoi-forum/relayUrl :tsudoi-forum/relayName :tsudoi-forum/isOnline :tsudoi-forum/lastSeenAt])
-    (:invariant "A single identity may cast at most one vote per target event in each direction (up or down).")
-    (:meaning "Community signal"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :tsudoi-forum/TsudoiIdentity
     (:extends [:kotoba/Resource])
-    (:implements [:tsudoi-forum/DomainGovernedArtifact])
-    (:primary-key :tsudoi-forum/identityId)
-    (:required [:tsudoi-forum/identityId :tsudoi-forum/pubkey :tsudoi-forum/displayName :tsudoi-forum/hasNip07])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A key pair generated in the browser (or via NIP-07 extension) that identifies a tsudoi user without ever leaving the actor."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tsudoi-forum/entityId)
+    (:required [:tsudoi-forum/entityId :tsudoi-forum/publicKey :tsudoi-forum/displayName :tsudoi-forum/isActive])
+    (:invariant "A TsudoiIdentity must have a unique publicKey and cannot be re-generated once created; the private key never leaves the browser.")
+    (:meaning "governed-identity"))
 
-  (relation :tsudoi-forum/postBelongsToSub
+  (class :tsudoi-forum/TsudoiPost
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tsudoi-forum/entityId)
+    (:required [:tsudoi-forum/entityId :tsudoi-forum/title :tsudoi-forum/body :tsudoi-forum/voteScore :tsudoi-forum/isLocked])
+    (:invariant "A TsudoiPost must be authored by exactly one TsudoiIdentity and must reside within exactly one TsudoiSub at creation time.")
+    (:meaning "governed-content"))
+
+  (class :tsudoi-forum/TsudoiComment
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tsudoi-forum/entityId)
+    (:required [:tsudoi-forum/entityId :tsudoi-forum/body :tsudoi-forum/voteScore :tsudoi-forum/depth])
+    (:invariant "A TsudoiComment must reference a parent TsudoiPost or TsudoiComment and its depth must not exceed the maximum nesting threshold.")
+    (:meaning "governed-reply"))
+
+  (class :tsudoi-forum/TsudoiVote
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tsudoi-forum/entityId)
+    (:required [:tsudoi-forum/entityId :tsudoi-forum/direction :tsudoi-forum/isWithdrawn :tsudoi-forum/statusLabel])
+    (:invariant "A TsudoiVote must be cast by exactly one TsudoiIdentity and each identity may cast at most one vote per target entity.")
+    (:meaning "governed-ballot"))
+
+  (class :tsudoi-forum/TsudoiSub
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tsudoi-forum/entityId)
+    (:required [:tsudoi-forum/entityId :tsudoi-forum/name :tsudoi-forum/description :tsudoi-forum/isActive])
+    (:invariant "A TsudoiSub name must be globally unique across all registered sub-forums and cannot be renamed after registration.")
+    (:meaning "governed-namespace"))
+
+  (class :tsudoi-forum/TsudoiRelay
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tsudoi-forum/entityId)
+    (:required [:tsudoi-forum/entityId :tsudoi-forum/relayUrl :tsudoi-forum/lastSeenAt :tsudoi-forum/isOnline :tsudoi-forum/eventCount])
+    (:invariant "A TsudoiRelay must have a valid WebSocket URL and is marked offline if unreachable for more than 24 hours.")
+    (:meaning "governed-transport"))
+
+  (relation :tsudoi-forum/postHasComment
     (:from :tsudoi-forum/TsudoiPost)
-    (:to :tsudoi-forum/TsudoiSub)
-    (:foreign-key :tsudoi-forum/postId))
-
-  (relation :tsudoi-forum/commentRepliesToPost
-    (:from :tsudoi-forum/TsudoiComment)
-    (:to :tsudoi-forum/TsudoiPost)
-    (:foreign-key :tsudoi-forum/commentId))
-
-  (relation :tsudoi-forum/voteOnEvent
-    (:from :tsudoi-forum/TsudoiVote)
-    (:to :tsudoi-forum/TsudoiPost)
-    (:foreign-key :tsudoi-forum/voteId))
+    (:to :tsudoi-forum/TsudoiComment)
+    (:foreign-key :tsudoi-forum/entityId))
 
   (relation :tsudoi-forum/identityAuthoredPost
     (:from :tsudoi-forum/TsudoiIdentity)
     (:to :tsudoi-forum/TsudoiPost)
-    (:foreign-key :tsudoi-forum/identityId))
+    (:foreign-key :tsudoi-forum/entityId))
+
+  (relation :tsudoi-forum/identityCastVote
+    (:from :tsudoi-forum/TsudoiIdentity)
+    (:to :tsudoi-forum/TsudoiVote)
+    (:foreign-key :tsudoi-forum/entityId))
+
+  (relation :tsudoi-forum/subContainsPost
+    (:from :tsudoi-forum/TsudoiSub)
+    (:to :tsudoi-forum/TsudoiPost)
+    (:foreign-key :tsudoi-forum/entityId))
 
   (relation :tsudoi-forum/relayBroadcastsEvent
     (:from :tsudoi-forum/TsudoiRelay)
     (:to :tsudoi-forum/TsudoiPost)
-    (:foreign-key :tsudoi-forum/relayId))
+    (:foreign-key :tsudoi-forum/entityId))
 
-  (action :tsudoi-forum/publish-post-event
-    (:target :tsudoi-forum/TsudoiPost)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new signed Nostr event for a forum post and broadcasts it to configured relays."))
+  (cross-relation :tsudoi-forum/tsudoiForumToRepositoryAnchor
+    (:from :tsudoi-forum/TsudoiIdentity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tsudoi-forum/repositoryAnchorId))
 
-  (action :tsudoi-forum/reply-to-thread
-    (:target :tsudoi-forum/TsudoiComment)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new comment event as a reply to an existing post or comment."))
-
-  (action :tsudoi-forum/cast-vote
-    (:target :tsudoi-forum/TsudoiVote)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Records an upvote or downvote as a signed Nostr event on a post or comment."))
+  (cross-relation :tsudoi-forum/tsudoiForumToCanonicalParent
+    (:from :tsudoi-forum/TsudoiIdentity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tsudoi-forum/canonicalTargetId))
 
   (action :tsudoi-forum/register-sub-forum
     (:target :tsudoi-forum/TsudoiSub)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new sub-forum channel within the tsudoi forum."))
+    (:meaning "Creates a new sub-forum with a given name and description, making it available for posts."))
 
-  (action :tsudoi-forum/announce-relay
-    (:target :tsudoi-forum/TsudoiRelay)
+  (action :tsudoi-forum/publish-post-event
+    (:target :tsudoi-forum/TsudoiPost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new Nostr relay endpoint for event broadcast and health monitoring."))
+    (:meaning "Creates a new signed Nostr post event with title and body content, broadcast to configured relays."))
+
+  (action :tsudoi-forum/reply-to-thread
+    (:target :tsudoi-forum/TsudoiComment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new comment reply within an existing post thread or nested under another comment."))
+
+  (action :tsudoi-forum/cast-vote
+    (:target :tsudoi-forum/TsudoiVote)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an up or down vote by an identity on a post or comment, updating the aggregate score."))
 
   (action :tsudoi-forum/generate-identity
     (:target :tsudoi-forum/TsudoiIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generates a new key pair in the browser for user authentication without server involvement."))
+    (:meaning "Generates a new Nostr key pair in the browser and registers the resulting identity on the forum."))
+
+  (action :tsudoi-forum/announce-relay
+    (:target :tsudoi-forum/TsudoiRelay)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates a Nostr relay endpoint for event distribution and monitors its availability."))
 
 )

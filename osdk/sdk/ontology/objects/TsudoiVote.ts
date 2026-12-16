@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TsudoiPost } from './TsudoiPost.js';
+import type { TsudoiIdentity } from './TsudoiIdentity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,22 +17,31 @@ import type {
 
 export namespace TsudoiVote {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'direction'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'targetEventId'
+    | 'isWithdrawn'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'voteId'
-    | 'voterPubkey';
+    | 'validationDigest';
 
   export interface Links {
-    readonly votes: TsudoiPost.ObjectSet;
+    readonly votingIdentity: $SingleLinkAccessor<TsudoiIdentity>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +63,12 @@ export namespace TsudoiVote {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,9 +81,27 @@ export namespace TsudoiVote {
     /**
      *   property status: active
      *
-     *   display name: 'TargetEventId'
+     *   display name: 'IsWithdrawn'
      */
-    readonly targetEventId: $PropType['string'] | undefined;
+    readonly isWithdrawn: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,18 +114,6 @@ export namespace TsudoiVote {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoteId'
-     */
-    readonly voteId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoterPubkey'
-     */
-    readonly voterPubkey: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -114,17 +135,17 @@ export interface TsudoiVote extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsudoiVote';
-  primaryKeyApiName: 'voteId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsudoiVote.ObjectSet;
     props: TsudoiVote.Props;
     linksType: TsudoiVote.Links;
     strictProps: TsudoiVote.StrictProps;
-    requiredProps: 'voteId';
+    requiredProps: 'entityId';
     apiName: 'TsudoiVote';
-    description: 'A signed Nostr event representing a single upvote or downvote on a post or comment.';
-    displayName: 'Up/Down Vote';
+    description: 'A signed Nostr event recording a single up or down vote by an identity on a post or comment.';
+    displayName: 'Forum Vote';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -132,18 +153,24 @@ export interface TsudoiVote extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      votes: $ObjectMetadata.Link<TsudoiPost, true>;
+      votingIdentity: $ObjectMetadata.Link<TsudoiIdentity, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'voteId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,6 +192,12 @@ export interface TsudoiVote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -177,9 +210,27 @@ export interface TsudoiVote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetEventId'
+       *   display name: 'IsWithdrawn'
        */
-      targetEventId: $PropertyDef<'string', 'nullable', 'single'>;
+      isWithdrawn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,22 +243,10 @@ export interface TsudoiVote extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoteId'
-       */
-      voteId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoterPubkey'
-       */
-      voterPubkey: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TsudoiVote';
     status: 'ACTIVE';
-    titleProperty: 'voteId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +256,7 @@ export const TsudoiVote = {
   type: 'object',
   apiName: 'TsudoiVote',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'voteId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsudoiVote',

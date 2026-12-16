@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSubForum {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -28,6 +34,12 @@ export namespace registerSubForum {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,22 +59,22 @@ export namespace registerSubForum {
       nullable: false;
       type: 'boolean';
     };
-    postId: {
-      displayName: 'PostId';
+    name: {
+      displayName: 'Name';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    subId: {
-      displayName: 'SubId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    subName: {
-      displayName: 'SubName';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +92,18 @@ export namespace registerSubForum {
   };
 
   /**
-   * Creates a new sub-forum channel within the tsudoi forum.
+   * Creates a new sub-forum with a given name and description, making it available for posts.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly description: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +111,11 @@ export namespace registerSubForum {
 
     readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly postId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly name: ActionParam.PrimitiveType<'string'>;
 
-    readonly subId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace registerSubForum {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new sub-forum channel within the tsudoi forum.
+     * Creates a new sub-forum with a given name and description, making it available for posts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSubForum.Params,
@@ -124,28 +140,30 @@ export namespace registerSubForum {
 }
 
 /**
- * Creates a new sub-forum channel within the tsudoi forum.
+ * Creates a new sub-forum with a given name and description, making it available for posts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} description
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"string">} [postId]
- * @param {ActionParam.PrimitiveType<"string">} subId
- * @param {ActionParam.PrimitiveType<"string">} subName
+ * @param {ActionParam.PrimitiveType<"string">} name
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSubForum extends ActionDefinition<registerSubForum.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSubForum';
-    description: 'Creates a new sub-forum channel within the tsudoi forum.';
+    description: 'Creates a new sub-forum with a given name and description, making it available for posts.';
     displayName: 'Register Sub-Forum';
     modifiedEntities: {
       TsudoiSub: {

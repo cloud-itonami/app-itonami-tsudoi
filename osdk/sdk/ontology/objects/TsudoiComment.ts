@@ -17,29 +17,25 @@ import type {
 
 export namespace TsudoiComment {
   export type PropertyKeys =
-    | 'authorPubkey'
     | 'body'
-    | 'commentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'depth'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'parentEventId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'voteScore';
 
   export interface Links {
-    readonly comments: TsudoiPost.ObjectSet;
+    readonly parentPost: $SingleLinkAccessor<TsudoiPost>;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AuthorPubkey'
-     */
-    readonly authorPubkey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +45,9 @@ export namespace TsudoiComment {
     /**
      *   property status: active
      *
-     *   display name: 'CommentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,6 +69,12 @@ export namespace TsudoiComment {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,9 +87,15 @@ export namespace TsudoiComment {
     /**
      *   property status: active
      *
-     *   display name: 'ParentEventId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly parentEventId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +108,12 @@ export namespace TsudoiComment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VoteScore'
+     */
+    readonly voteScore: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -121,17 +135,17 @@ export interface TsudoiComment extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsudoiComment';
-  primaryKeyApiName: 'commentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsudoiComment.ObjectSet;
     props: TsudoiComment.Props;
     linksType: TsudoiComment.Links;
     strictProps: TsudoiComment.StrictProps;
-    requiredProps: 'commentId';
+    requiredProps: 'entityId';
     apiName: 'TsudoiComment';
-    description: 'A signed Nostr event representing a reply or comment on a post or another comment.';
-    displayName: 'Threaded Comment';
+    description: 'A signed Nostr event representing a reply within a threaded discussion on the forum.';
+    displayName: 'Thread Comment';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +153,18 @@ export interface TsudoiComment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      comments: $ObjectMetadata.Link<TsudoiPost, true>;
+      parentPost: $ObjectMetadata.Link<TsudoiPost, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'commentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AuthorPubkey'
-       */
-      authorPubkey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +174,9 @@ export interface TsudoiComment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommentId'
+       *   display name: 'CanonicalTargetId'
        */
-      commentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,6 +198,12 @@ export interface TsudoiComment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +216,15 @@ export interface TsudoiComment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParentEventId'
+       *   display name: 'OntologyVerificationState'
        */
-      parentEventId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,10 +237,16 @@ export interface TsudoiComment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VoteScore'
+       */
+      voteScore: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.TsudoiComment';
     status: 'ACTIVE';
-    titleProperty: 'commentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const TsudoiComment = {
   type: 'object',
   apiName: 'TsudoiComment',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'commentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsudoiComment',

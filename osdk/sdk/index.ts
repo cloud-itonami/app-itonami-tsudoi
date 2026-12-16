@@ -11,7 +11,16 @@ export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { TsudoiComment, TsudoiIdentity, TsudoiPost, TsudoiRelay, TsudoiSub, TsudoiVote } from './ontology/objects.js';
+export {
+  RepositoryAnchor,
+  SekaiShushuDomain,
+  TsudoiComment,
+  TsudoiIdentity,
+  TsudoiPost,
+  TsudoiRelay,
+  TsudoiSub,
+  TsudoiVote,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';
